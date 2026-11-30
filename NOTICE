@@ -13,3 +13,9 @@ The merged model is built locally by the user from two models the user downloads
   Pavlakos et al., Expressive Body Capture: 3D Hands, Face, and Body from a Single Image, CVPR 2019.
   The SMPL-X licence does not permit redistributing SMPL-X or models derived from it; models built with this code may only be used
   under the terms of the SMPL-X licence.
+- FLAME's region masks (FLAME_masks.pkl), Max Planck Institute for Intelligent Systems, under the FLAME licence:
+  https://flame.is.tue.mpg.de
+
+Third-party media in docs/media: 12_fit_to_photo.mp4 / .gif show "Orange and Tongue" by Alex Proimos, licensed under CC BY 2.0
+(https://creativecommons.org/licenses/by/2.0/, via https://commons.wikimedia.org/wiki/File:Orange_and_Tongue_(8582276546).jpg),
+cropped, with the fitted model drawn over it.

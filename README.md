@@ -16,7 +16,7 @@
 
 - **One skeleton.** Any SMPL-X pose drives the model (AMASS, a tracker, an engine rig); the head, teeth, tongue and eyes follow.
 - **All of GNM.** Its 253 identity and 383 expression parameters, including 32 for the tongue; SMPL-X's `jaw_pose` opens GNM's mouth.
-- **A seamless join.** GNM's head is fitted to SMPL-X's (0.42 mm on the face) and stitched onto one of SMPL-X's own neck rings;
+- **A seamless join.** GNM's head is fitted to SMPL-X's (0.43 mm on the face) and stitched onto one of SMPL-X's own neck rings;
   above it GNM's skin bends onto SMPL-X's posed surface, so the join creases no more than SMPL-X's own neck in any pose or shape.
 - **Fast and differentiable.** A batch of 64 bodies with faces in about 3 ms (about 11 ms with the backward pass) on one H200; every
   parameter has gradients, for fitting to images and video.
@@ -29,7 +29,6 @@ This repository contains **code only**: the model is built on your machine from 
 pip install git+https://github.com/miraymen/smplx-gnm.git
 # or, to work on the code
 git clone https://github.com/miraymen/smplx-gnm.git && cd smplx-gnm && pip install -e .
-
 ```
 
 Requires Python 3.9+, PyTorch, NumPy and SciPy; the build runs on a CUDA GPU.
@@ -48,10 +47,20 @@ data/
 ├── flame/
 │   └── FLAME_masks.pkl                    # https://flame.is.tue.mpg.de (FLAME's region masks)
 └── gnm/
-    ├── gnm_head.npz                       # GNM Head V3: install https://github.com/google/GNM and run
-    │                                      #   GNM.from_remote() once (it downloads to ~/.cache/gnm/models/)
+    ├── gnm_head.npz                       # GNM Head V3 (Apache 2.0), from Hugging Face: see below
     └── head_sparse_68.txt                 # GNM's repository: gnm/shape/data/landmarks/head_sparse_68.txt
 ```
+
+The two GNM files:
+
+```bash
+mkdir -p data/gnm
+curl -L -o data/gnm/gnm_head.npz https://huggingface.co/google/gnm-v3/resolve/main/v3_0/gnm_head.npz
+curl -L -o data/gnm/head_sparse_68.txt https://raw.githubusercontent.com/google/GNM/main/gnm/shape/data/landmarks/head_sparse_68.txt
+```
+
+(or, with GNM installed, `gnm_numpy.GNM.from_remote(version=gnm_numpy.GNMMajorVersion.V3, variant=gnm_numpy.GNMVariant.HEAD)` from
+`gnm.shape`, which caches the same file in `~/.cache/gnm/models/v3_0/`).
 
 Then build the merged models:
 
@@ -59,7 +68,7 @@ Then build the merged models:
 python -m smplx_gnm.build.build_model --data data --gender all
 ```
 
-This writes `models/{neutral,female,male}/smplx_gnm.npz` (about 325 MB each, about 20 s each on a GPU) and a `report.json` per
+This writes `models/{neutral,female,male}/smplx_gnm.npz` (about 280 MB each, about 20 s each on a GPU) and a `report.json` per
 model with the seam, the alignment error per face region, the stitch checks and the jaw map's error. Use `--gender neutral` for one
 model, or give every file explicitly (`--smplx --flame-ids --flame-masks --gnm-npz --gnm-landmarks --out`). The built models are
 derived from SMPL-X: use them under SMPL-X's licence and do not redistribute them.
