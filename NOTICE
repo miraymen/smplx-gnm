@@ -1,0 +1,15 @@
+SMPLX-GNM
+Copyright 2026 Aymen Mir
+
+This repository contains code only. It contains no model data.
+
+The merged model is built locally by the user from two models the user downloads:
+
+- GNM (Generative aNthropometric Model), Google, licensed under the Apache License 2.0:
+  https://github.com/google/GNM
+  Ploumpis et al., GNM Head, arXiv 2607.23687.
+- SMPL-X, Max Planck Institute for Intelligent Systems, under its own non-commercial research licence:
+  https://smpl-x.is.tue.mpg.de/modellicense.html
+  Pavlakos et al., Expressive Body Capture: 3D Hands, Face, and Body from a Single Image, CVPR 2019.
+  The SMPL-X licence does not permit redistributing SMPL-X or models derived from it; models built with this code may only be used
+  under the terms of the SMPL-X licence.

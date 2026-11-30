@@ -1,0 +1,21 @@
+# model files: never in this repository (SMPL-X / FLAME licences forbid redistribution; GNM is downloaded by the user)
+models/
+*.npz
+*.npy
+*.pkl
+*.pt
+*.pth
+# outputs
+outputs/
+renders/
+*.mp4
+*.png
+!docs/media/*.png
+!docs/media/*.jpg
+!docs/media/*.mp4
+!docs/media/*.gif
+# python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smplx-gnm"
+version = "0.1.0"
+description = "SMPL-X's body and hands with GNM's head (teeth, gums, tongue, eyes): one differentiable PyTorch model (research code)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+dependencies = ["torch", "numpy", "scipy"]
+
+
+[project.urls]
+Homepage = "https://github.com/miraymen/smplx-gnm"
+
+[tool.setuptools.packages.find]
+include = ["smplx_gnm*"]
